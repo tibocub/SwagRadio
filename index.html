@@ -21,32 +21,10 @@
       <button id="toggleBtn">Play</button>
       <div class="station-select">
         <select id="stationSelect">
-          <optgroup label="======= Our radios =======">
-            <option value="https://swagradio.famax.ovh/stream" selected>$W4G RADIO</option>
-          </optgroup>
-          <optgroup label="=== Other great radios ===">
-            <option value="https://blackrhinoradio.out.airtime.pro/blackrhinoradio_a">Black Rhino Radio</option>
-            <option value="https://public.isekoi-radio.com/listen/ambient/ambientradio.mp3">Isekoi Radio Ambient</option>
-            <option value="https://stream.kwsx.online/listen/kwsx/radio.mp3">KWSX</option>
-            <option value="https://listen.radioking.com/radio/96031/stream/134656">Piñata Radio</option>
-            <option value="http://psylo.ddns.net/radio/PGS4">PsyloGardenStudio4</option>
-            <option value="https://s4.radio.co/s69b281ac0/listen">Radio Buena Vida</option>
-            <option value="https://azura.radioplato.by/radio/8000/radio.mp3">Radio Plato</option>
-            <option value="https://streamer.radio.co/sd6131729c/listen">Radio Relativa</option>
-            <option value="https://listen.radioking.com/radio/355501/stream/404788">Radio Zaï</option>
-            <option value="https://streaming.radio.co/s3699c5e49/listen">Refuge Worldwide</option>
-            <option value="https://edge.mixlr.com/channel/zwtuo">Res.Radio</option>
-            <option value="https://ice1.somafm.com/n5md-128-mp3">SomaFM - n5md</option>
-            <option value="https://ice1.somafm.com/7soul-128-mp3">SomaFM - Seven Inch Soul</option>
-            <option value="https://ice1.somafm.com/sonicuniverse-128-mp3">SomaFM - Sonic Universe</option>
-            <option value="https://thfradio2.out.airtime.pro/thfradio2_b">THF Radio</option>
-            <option value="https://media.evenings.co/s/k4Bz8JejM">TSSS Radio</option>
-            <option value="https://umpako.com/stream.m3u">Umpako Radio</option>
-            <option value="http://stream0.wfmu.org/freeform-128k">WFMU Freeform Radio</option>
-            <option value="https://audio.wavefarm.org/wgxc.mp3">WGXC 90.7-FM</option>
-            </optgroup>
+          <!-- populated from stations.json -->
         </select>
       </div>
+      <button id="randomBtn" title="Pick a random station">Random</button>
     </div>
 
     <div class="volume-row">
@@ -54,25 +32,75 @@
     </div>
 
     <div id="metaDisplay" style="margin-top:0.5rem;font-size:1rem;opacity:0.8;"></div>
+    <div id="websiteLink" style="margin-top:0.25rem;font-size:0.8rem;opacity:0.6;min-height:1.2em;"></div>
+
     <audio id="streamAudio" preload="auto" style="display:none"></audio>
   </div>
 
 <script>
 (() => {
-  const audio = document.getElementById("streamAudio");
+  const audio        = document.getElementById("streamAudio");
   const stationSelect = document.getElementById("stationSelect");
-  const toggleBtn = document.getElementById("toggleBtn");
+  const toggleBtn    = document.getElementById("toggleBtn");
+  const randomBtn    = document.getElementById("randomBtn");
   const volumeControl = document.getElementById("volumeControl");
-  const metaDisplay = document.getElementById("metaDisplay");
+  const metaDisplay  = document.getElementById("metaDisplay");
+  const websiteLink  = document.getElementById("websiteLink");
 
   let isPlaying = false;
   let reconnectTimer = null;
   let watchdogTimer = null;
   let lastTime = 0;
 
-  audio.preload = "auto"; // Keep stream active
-  // audio.crossOrigin = "anonymous"; // enable only if you need visualization
+  // Flat list of all station objects, populated after JSON load
+  let allStations = [];
 
+  // ── Load stations from JSON ──────────────────────────────────────────────
+  fetch("stations.json")
+    .then(r => r.json())
+    .then(groups => {
+      groups.forEach(group => {
+        const optgroup = document.createElement("optgroup");
+        optgroup.label = `═══ ${group.group} ═══`;
+
+        group.stations.forEach(station => {
+          const opt = document.createElement("option");
+          opt.value = station.url;
+          opt.textContent = station.name;
+          // Store website on the option element for easy retrieval
+          opt.dataset.website = station.website || "";
+          optgroup.appendChild(opt);
+          allStations.push(station);
+        });
+
+        stationSelect.appendChild(optgroup);
+      });
+
+      // Reflect initial selection
+      updateWebsiteLink();
+    })
+    .catch(err => {
+      console.error("Could not load stations.json:", err);
+      metaDisplay.textContent = "⚠️ Failed to load station list.";
+    });
+
+  // ── Website link helper ──────────────────────────────────────────────────
+  function updateWebsiteLink() {
+    const opt = stationSelect.options[stationSelect.selectedIndex];
+    const site = opt ? opt.dataset.website : "";
+    if (site) {
+      const name = opt.textContent;
+      websiteLink.innerHTML =
+        `<a href="${site}" target="_blank" rel="noopener noreferrer"
+            style="color:inherit;text-decoration:underline;text-underline-offset:3px;">
+          ↗ visit ${name} official website
+        </a>`;
+    } else {
+      websiteLink.innerHTML = "";
+    }
+  }
+
+  // ── Playback helpers ─────────────────────────────────────────────────────
   function playStream(url, label) {
     clearTimeout(reconnectTimer);
     clearInterval(watchdogTimer);
@@ -102,12 +130,11 @@
   function reconnect(label) {
     if (!isPlaying) return;
     const url = stationSelect.value;
-    metaDisplay.textContent = "Reconnecting...";
+    metaDisplay.textContent = "Reconnecting…";
     clearTimeout(reconnectTimer);
     reconnectTimer = setTimeout(() => playStream(url, label), 4000);
   }
 
-  // Watchdog: checks if playback time is advancing
   function startWatchdog(label) {
     lastTime = 0;
     watchdogTimer = setInterval(() => {
@@ -120,30 +147,48 @@
     }, 15000);
   }
 
-  // Event listeners
-  audio.addEventListener("stalled", () => reconnect(getLabel()));
-  audio.addEventListener("error", () => reconnect(getLabel()));
-  audio.addEventListener("ended", () => reconnect(getLabel()));
+  function getLabel() {
+    return stationSelect.options[stationSelect.selectedIndex].text;
+  }
 
-  toggleBtn.addEventListener("click", () => {
-    const label = getLabel();
-    if (isPlaying) stopStream();
-    else playStream(stationSelect.value, label);
-  });
+  // ── Random button ────────────────────────────────────────────────────────
+  randomBtn.addEventListener("click", () => {
+    const opts = stationSelect.options;           // live HTMLOptionsCollection
+    const total = opts.length;
+    if (!total) return;
 
-  stationSelect.addEventListener("change", () => {
+    // Pick a random index that is NOT the current one (if more than 1 station)
+    let idx;
+    do { idx = Math.floor(Math.random() * total); }
+    while (total > 1 && opts[idx].value === stationSelect.value);
+
+    stationSelect.selectedIndex = idx;
+    updateWebsiteLink();
+
     const label = getLabel();
     if (isPlaying) playStream(stationSelect.value, label);
     else metaDisplay.textContent = `Selected: ${label}`;
   });
 
+  // ── Event listeners ──────────────────────────────────────────────────────
+  audio.addEventListener("stalled", () => reconnect(getLabel()));
+  audio.addEventListener("error",   () => reconnect(getLabel()));
+  audio.addEventListener("ended",   () => reconnect(getLabel()));
+
+  toggleBtn.addEventListener("click", () => {
+    if (isPlaying) stopStream();
+    else playStream(stationSelect.value, getLabel());
+  });
+
+  stationSelect.addEventListener("change", () => {
+    updateWebsiteLink();
+    if (isPlaying) playStream(stationSelect.value, getLabel());
+    else metaDisplay.textContent = `Selected: ${getLabel()}`;
+  });
+
   volumeControl.addEventListener("input", () => {
     audio.volume = volumeControl.value;
   });
-
-  function getLabel() {
-    return stationSelect.options[stationSelect.selectedIndex].text;
-  }
 })();
 </script>
 

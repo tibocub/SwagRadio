@@ -1,0 +1,112 @@
+[
+  {
+    "group": "Our radios",
+    "stations": [
+      {
+        "name": "$W4G RADIO",
+        "url": "https://swagradio.famax.ovh/stream",
+        "website": ""
+      }
+    ]
+  },
+  {
+    "group": "Other great radios",
+    "stations": [
+      {
+        "name": "Black Rhino Radio",
+        "url": "https://blackrhinoradio.out.airtime.pro/blackrhinoradio_a",
+        "website": "https://blackrhinoradio.com"
+      },
+      {
+        "name": "Isekoi Radio Ambient",
+        "url": "https://public.isekoi-radio.com/listen/ambient/ambientradio.mp3",
+        "website": "https://isekoi-radio.com"
+      },
+      {
+        "name": "KWSX",
+        "url": "https://stream.kwsx.online/listen/kwsx/radio.mp3",
+        "website": "https://kwsx.online"
+      },
+      {
+        "name": "Piñata Radio",
+        "url": "https://listen.radioking.com/radio/96031/stream/134656",
+        "website": "https://www.pinataradio.com"
+      },
+      {
+        "name": "PsyloGardenStudio4",
+        "url": "http://psylo.ddns.net/radio/PGS4",
+        "website": ""
+      },
+      {
+        "name": "Radio Buena Vida",
+        "url": "https://s4.radio.co/s69b281ac0/listen",
+        "website": "https://buenavida.co.uk/"
+      },
+      {
+        "name": "Radio Plato",
+        "url": "https://azura.radioplato.live/radio/8000/radio.mp3",
+        "website": "https://radioplato.live"
+      },
+      {
+        "name": "Radio Relativa",
+        "url": "https://streamer.radio.co/sd6131729c/listen",
+        "website": "https://radiorelativa.eu/"
+      },
+      {
+        "name": "Radio Zaï",
+        "url": "https://listen.radioking.com/radio/355501/stream/404788",
+        "website": "https://radiozai.com/"
+      },
+      {
+        "name": "Refuge Worldwide",
+        "url": "https://streaming.radio.co/s3699c5e49/listen",
+        "website": "https://refuge.world"
+      },
+      {
+        "name": "Res.Radio",
+        "url": "https://edge.mixlr.com/channel/zwtuo",
+        "website": "https://refugeworldwide.com"
+      },
+      {
+        "name": "SomaFM - n5md",
+        "url": "https://ice1.somafm.com/n5md-128-mp3",
+        "website": "https://somafm.com"
+      },
+      {
+        "name": "SomaFM - Seven Inch Soul",
+        "url": "https://ice1.somafm.com/7soul-128-mp3",
+        "website": "https://somafm.com"
+      },
+      {
+        "name": "SomaFM - Sonic Universe",
+        "url": "https://ice1.somafm.com/sonicuniverse-128-mp3",
+        "website": "https://somafm.com"
+      },
+      {
+        "name": "THF Radio",
+        "url": "https://thf-radio-7ec0e6ee.radiocult.fm/stream",
+        "website": "https://thfradio.de"
+      },
+      {
+        "name": "TSSS Radio",
+        "url": "https://media.evenings.co/s/k4Bz8JejM",
+        "website": "https://tsssradio.com"
+      },
+      {
+        "name": "Umpako Radio",
+        "url": "https://myradio24.org/listen",
+        "website": "https://umpako.com"
+      },
+      {
+        "name": "WFMU Freeform Radio",
+        "url": "http://stream0.wfmu.org/freeform-128k",
+        "website": "https://wfmu.org"
+      },
+      {
+        "name": "WGXC 90.7-FM",
+        "url": "https://audio.wavefarm.org/wgxc.mp3",
+        "website": "https://wgxc.org"
+      }
+    ]
+  }
+]
