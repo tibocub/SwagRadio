@@ -13,6 +13,16 @@
     "group": "Other great radios",
     "stations": [
       {
+        "name": "Amapiano 626",
+        "url": "https://stream.zeno.fm/1hebp13d4uhvv",
+        "website": "https://www.radio-south-africa.co.za/amapiano-626"
+      },
+      {
+        "name": "Amapiano FM",
+        "url": "https://stream.zeno.fm/xs6zeac1ts8uv",
+        "website": "https://www.radio-south-africa.co.za/amapiano-fm"
+      },
+      {
         "name": "Black Rhino Radio",
         "url": "https://blackrhinoradio.out.airtime.pro/blackrhinoradio_a",
         "website": "https://blackrhinoradio.com"
