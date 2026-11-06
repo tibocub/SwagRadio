@@ -27,8 +27,43 @@
         "url": "https://blackrhinoradio.out.airtime.pro/blackrhinoradio_a",
         "website": "https://blackrhinoradio.com"
       },
+			{
+        "name": "Cashmere Radio",
+        "url": "https://cashmereradio.out.airtime.pro/cashmereradio_a",
+        "website": "https://cashmereradio.com/"
+      },
       {
-        "name": "Isekoi Radio Ambient",
+        "name": "Cabeza de otro Mundo Bariloche",
+        "url": "https://servidor23-4.brlogic.com:7642/live",
+        "website": ""
+      },
+      {
+        "name": "dublab (dublab.com)",
+        "url": "https://dublab.out.airtime.pro/dublab_a",
+        "website": "https://dublab.com"
+      },
+      {
+        "name": "DUBLAB.DE",
+        "url": "https://dublabde.out.airtime.pro/dublabde_a?t=1674161260119",
+        "website": "https://dublab.com"
+      },
+      {
+        "name": "Fritto FM",
+        "url": "https://frittofm2020.out.airtime.pro/frittofm2020_a",
+        "website": "https://fritto.fm"
+      },
+      {
+        "name": "Isekoi Radio",
+        "url": "https://public.isekoi-radio.com/listen/isekoi/radio.mp3",
+        "website": "https://isekoi-radio.com"
+      },
+      {
+        "name": "Isekoi Radio | Chill Zone",
+        "url": "https://public.isekoi-radio.com/listen/chill/radio.mp3",
+        "website": "https://isekoi-radio.com"
+      },
+      {
+        "name": "Isekoi Radio | Non-Stop Ambient",
         "url": "https://public.isekoi-radio.com/listen/ambient/ambientradio.mp3",
         "website": "https://isekoi-radio.com"
       },
@@ -36,6 +71,31 @@
         "name": "KWSX",
         "url": "https://stream.kwsx.online/listen/kwsx/radio.mp3",
         "website": "https://kwsx.online"
+      },
+      {
+        "name": "KX Classics",
+        "url": "https://mcp-1.streampanel.nl:8020/kxclassics_mp3",
+        "website": "https://www.kxclassics.com/"
+      },
+      {
+        "name": "Le Bon Mix",
+        "url": "https://stream10.xdevel.com/audio17s976748-2218/stream/icecast.audio",
+        "website": "https://www.lebonmix.radio/"
+      },
+      {
+        "name": "Lyl Radio",
+        "url": "https://icecast.lyl.live/live",
+        "website": "https://lyl.live/"
+      },
+      {
+        "name": "Nightwave Plaza",
+        "url": "https://radio.plaza.one/ogg?nocache=1708998363541",
+        "website": "https://plaza.one/"
+      },
+      {
+        "name": "Palanga Street Radio",
+        "url": "https://stream.palanga.live:8443/palanga128.mp3",
+        "website": "https://www.palanga.live/"
       },
       {
         "name": "Piñata Radio",
@@ -51,6 +111,11 @@
         "name": "Radio Buena Vida",
         "url": "https://s4.radio.co/s69b281ac0/listen",
         "website": "https://buenavida.co.uk/"
+      },
+      {
+        "name": "Radio DY10",
+        "url": "https://flux.radiody10.com/airtime_128",
+        "website": "https://radiody10.com/"
       },
       {
         "name": "Radio Plato",
@@ -78,6 +143,11 @@
         "website": "https://refugeworldwide.com"
       },
       {
+        "name": "Skylab Radio",
+        "url": "https://stream.skylab-radio.com/live",
+        "website": "https://www.skylabradio.com/"
+      },
+      {
         "name": "SomaFM - n5md",
         "url": "https://ice1.somafm.com/n5md-128-mp3",
         "website": "https://somafm.com"
@@ -90,6 +160,11 @@
       {
         "name": "SomaFM - Sonic Universe",
         "url": "https://ice1.somafm.com/sonicuniverse-128-mp3",
+        "website": "https://somafm.com"
+      },
+      {
+        "name": "SomaFM - Bossa Beyond",
+        "url": "https://somafm.com/bossa.pls",
         "website": "https://somafm.com"
       },
       {
